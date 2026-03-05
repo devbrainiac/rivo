@@ -1,0 +1,28 @@
+import { Linking } from 'react-native';
+import type { StoreApi, UseBoundStore } from 'zustand';
+
+export function openLinkInBrowser(url: string) {
+  Linking.canOpenURL(url).then((canOpen) => canOpen && Linking.openURL(url));
+}
+
+type WithSelectors<S> = S extends { getState: () => infer T }
+  ? S & { use: { [K in keyof T]: () => T[K] } }
+  : never;
+
+export const createSelectors = <S extends UseBoundStore<StoreApi<object>>>(
+  _store: S
+) => {
+  const store = _store as WithSelectors<typeof _store>;
+  const state = store.getState();
+
+  if (!state || typeof state !== 'object') {
+    return store;
+  }
+
+  store.use = {} as any;
+  for (const k of Object.keys(state)) {
+    (store.use as any)[k] = () => store((s) => s[k as keyof typeof s]);
+  }
+
+  return store;
+};

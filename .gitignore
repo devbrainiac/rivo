@@ -1,0 +1,60 @@
+# dependencies
+node_modules/
+
+# Expo
+.expo/
+.expo-shared/
+expo-env.d.ts
+
+# build files
+dist/
+build/
+web-build/
+
+# environment variables
+.env
+.env.local
+.env.development
+.env.production
+env.js
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# testing
+coverage/
+
+# TypeScript
+*.tsbuildinfo
+
+# Android build
+android/.gradle
+android/app/build
+
+# Expo EAS
+*.keystore
+*.jks
+.eas/
+
+# certificates / keys
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# temporary files
+tmp/
+temp/
+*.swp
+*.orig
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

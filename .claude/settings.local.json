@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(fc-query:*)",
+      "Bash(powershell -Command:*)",
+      "Bash(node -e:*)",
+      "Bash(findstr:*)",
+      "Bash(pnpm add:*)",
+      "Bash(ls:*)",
+      "Bash(input \")",
+      "Bash(wc -l \"c:\\\\Users\\\\Hp\\\\App\\\\Matx\\\\src\\\\app\\\\\\(app\\)\\\\dollar-card\\\\create.tsx\")",
+      "Bash(cat \"c:/Users/Hp/App/Matx/src/app/\\(app\\)/dollar-card/cards.tsx\")"
+    ]
+  }
+}
